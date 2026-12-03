@@ -21,11 +21,4 @@ export const githubActionsRules: PackageRule[] = [
     commitMessageAction: 'pin',
     commitMessageExtra: '{{#if isGroup}}{{else}}to {{{newDigestShort}}}{{/if}}',
   },
-  {
-    description: 'Use semver extraction for GitHub Actions version comments',
-    matchManagers: ['github-actions'],
-    matchDepTypes: ['action', 'workflow'],
-    extractVersion: '^(?<version>v?\\d+\\.\\d+\\.\\d+)$',
-    versioning: 'regex:^v?(?<major>\\d+)(\\.(?<minor>\\d+)\\.(?<patch>\\d+))?$',
-  },
 ];
