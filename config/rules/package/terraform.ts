@@ -1,4 +1,4 @@
-import type { PackageRule } from 'renovate/dist/config/types';
+import type { PackageRule } from 'renovate/dist/config/types.js';
 
 export const terraformRules: PackageRule[] = [
   {
