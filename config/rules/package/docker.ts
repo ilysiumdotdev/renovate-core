@@ -32,6 +32,7 @@ export const dockerRules: PackageRule[] = [
   {
     description: 'Pin Docker images to immutable digests',
     matchDatasources: ['docker'],
+    matchUpdateTypes: ['pinDigest'],
     groupName: 'docker digests',
     groupSlug: 'docker-deps-pins',
     pinDigests: true,

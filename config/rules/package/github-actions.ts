@@ -14,6 +14,7 @@ export const githubActionsRules: PackageRule[] = [
     description: 'Ping GitHub Actions dependencies to immutable digests',
     matchManagers: ['github-actions'],
     matchDepTypes: ['action', 'workflow'],
+    matchUpdateTypes: ['pinDigest'],
     groupName: 'github actions digests',
     groupSlug: 'actions-digests',
     pinDigests: true,
