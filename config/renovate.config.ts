@@ -14,7 +14,7 @@ const config: AllConfig = {
   platformCommit: 'enabled',
   autodiscover: true,
   autodiscoverRepoSort: 'updated_at',
-  autodiscoverRepoOrder: 'desc',
+  autodiscoverRepoOrder: 'asc',
 
   onboarding: false,
   requireConfig: 'optional',
