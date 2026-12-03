@@ -20,11 +20,8 @@ const config: AllConfig = {
   requireConfig: 'optional',
   configFileNames: [
     'renovate.json',
-    'renovate.config.js',
-    'renovate.config.ts',
+    'renovate/config.json',
     '.github/renovate.json',
-    '.github/renovate.config.js',
-    '.github/renovate.config.ts',
   ],
 
   dependencyDashboard: {
