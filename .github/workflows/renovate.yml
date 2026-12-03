@@ -18,12 +18,27 @@ concurrency:
 jobs:
   renovate:
     runs-on: ubuntu-latest
-    container:
-      image: renovate/renovate:45.12.1@sha256:2b85a6298319d2e1261293e00cec9009cbf47915f69828219e7c87c1b861f8ce
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: |
+          npm ci
+      - name: Compile TS config to JS
+        run: |
+          npx esbuild config/renovate.config.ts \
+            --bundle \
+            --platform=node \
+            --format=esm \
+            --outfile=renovate.config.js \
+            --packages=external
 
       - name: Create GitHub App token
         id: create-token
@@ -34,11 +49,11 @@ jobs:
           owner: ${{ github.repository_owner }}
 
       - name: Run Renovate
+        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
         env:
-          RENOVATE_GIT_AUTHOR: ${{ vars.RENOVATE_GIT_AUTHOR }}
           RENOVATE_USERNAME: ${{ vars.RENOVATE_USERNAME }}
-          RENOVATE_TOKEN: ${{ steps.create-token.outputs.token }}
-          RENOVATE_CONFIG_FILE: config/renovate.config.ts
+          RENOVATE_GIT_AUTHOR: ${{ vars.RENOVATE_GIT_AUTHOR }}
           LOG_LEVEL: ${{ github.event.inputs.log-level || 'info' }}
-        run: |
-          renovate
+        with:
+          configurationFile: renovate.config.js
+          token: ${{ steps.create-token.outputs.token }}

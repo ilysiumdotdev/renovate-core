@@ -11,6 +11,7 @@
     "url": "git+https://github.com/ilysiumdotdev/renovate-core.git"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "renovate": "^44.264.1",
     "typescript": "^7.0.2"
   }
