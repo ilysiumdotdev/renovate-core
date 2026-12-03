@@ -28,10 +28,11 @@ const config: AllConfig = {
     enabled: false,
   },
 
-  prConcurrentLimit: 10,
-  prHourlyLimit: 20,
   timezone: 'UTC',
-
+  prHourlyLimit: 20,
+  prConcurrentLimit: 10,
+  reviewersFromCodeOwners: true,
+  
   commitMessagePrefix: 'chore(deps):',
   commitMessageAction: 'update',
   commitMessageTopic:
