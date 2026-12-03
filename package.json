@@ -1,6 +1,5 @@
 {
   "name": "renovate-core",
-  "type": "module",
   "private": true,
   "description": "Mend Renovate configuration for automated software and infrastructure dependency management.",
   "homepage": "https://github.com/ilysiumdotdev/renovate-core#readme",
