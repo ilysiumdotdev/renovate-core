@@ -1,12 +1,12 @@
-import { type AllConfig } from 'renovate/dist/config/types';
+import { type AllConfig } from 'renovate/dist/config/types.js';
 
-import { dockerRules } from './rules/package/docker';
-import { fluxRules } from './rules/package/flux';
-import { githubActionsRules } from './rules/package/github-actions';
-import { globalRules } from './rules/package/global';
-import { npmRules } from './rules/package/npm';
-import { pythonRules } from './rules/package/python';
-import { terraformRules } from './rules/package/terraform';
+import { dockerRules } from './rules/package/docker.ts';
+import { fluxRules } from './rules/package/flux.ts';
+import { githubActionsRules } from './rules/package/github-actions.ts';
+import { globalRules } from './rules/package/global.ts';
+import { npmRules } from './rules/package/npm.ts';
+import { pythonRules } from './rules/package/python.ts';
+import { terraformRules } from './rules/package/terraform.ts';
 
 const config: AllConfig = {
   extends: ['config:recommended'],
