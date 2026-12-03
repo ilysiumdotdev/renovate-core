@@ -20,8 +20,15 @@ const config: AllConfig = {
   requireConfig: 'optional',
   configFileNames: [
     'renovate.json',
-    'renovate/config.json',
+    'renovate.jsonc',
+    'renovate.json5',
     '.github/renovate.json',
+    '.github/renovate.jsonc',
+    '.github/renovate.json5',
+    '.renovaterc',
+    '.renovaterc.json',
+    '.renovaterc.jsonc',
+    '.renovaterc.json5',
   ],
 
   dependencyDashboard: {
@@ -32,7 +39,7 @@ const config: AllConfig = {
   prHourlyLimit: 20,
   prConcurrentLimit: 10,
   reviewersFromCodeOwners: true,
-  
+
   commitMessagePrefix: 'chore(deps):',
   commitMessageAction: 'update',
   commitMessageTopic:
