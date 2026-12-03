@@ -22,12 +22,14 @@ export const dockerRules: PackageRule[] = [
     matchManagers: ['github-actions'],
     matchDepTypes: ['docker', 'container', 'service'],
     matchUpdateTypes: ['minor', 'patch', 'digest'],
+    pinDigests: true,
   },
   {
     description: 'Helm values image updates',
     matchManagers: ['helm-values'],
     matchDatasources: ['docker'],
-    matchUpdateTypes: ['minor', 'patch', 'digest']
+    matchUpdateTypes: ['minor', 'patch', 'digest'],
+    pinDigests: true,
   },
   {
     description: 'Pin Docker images to immutable digests',
