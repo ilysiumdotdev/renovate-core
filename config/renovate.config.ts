@@ -13,7 +13,7 @@ const config: AllConfig = {
   platform: 'github',
   platformCommit: 'enabled',
   autodiscover: true,
-  autodiscoverRepoSort: 'created_at',
+  autodiscoverRepoSort: 'updated_at',
   autodiscoverRepoOrder: 'desc',
 
   onboarding: false,
