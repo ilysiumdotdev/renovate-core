@@ -18,11 +18,13 @@ concurrency:
 jobs:
   renovate:
     runs-on: ubuntu-latest
+    container:
+      image: renovate/renovate:45.12.1@sha256:2b85a6298319d2e1261293e00cec9009cbf47915f69828219e7c87c1b861f8ce
 
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      
+
       - name: Create GitHub App token
         id: create-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -30,13 +32,13 @@ jobs:
           client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
           private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
-      
+
       - name: Run Renovate
-        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
         env:
-          RENOVATE_USERNAME: ${{ vars.RENOVATE_USERNAME }}
           RENOVATE_GIT_AUTHOR: ${{ vars.RENOVATE_GIT_AUTHOR }}
+          RENOVATE_USERNAME: ${{ vars.RENOVATE_USERNAME }}
+          RENOVATE_TOKEN: ${{ steps.create-token.outputs.token }}
+          RENOVATE_CONFIG_FILE: config/renovate.config.ts
           LOG_LEVEL: ${{ github.event.inputs.log-level || 'info' }}
-        with:
-          configurationFile: config/renovate.config.ts
-          token: ${{ steps.create-token.outputs.token }}
+        run: |
+          renovate
