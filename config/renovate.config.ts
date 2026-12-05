@@ -31,10 +31,6 @@ const config: AllConfig = {
     '.renovaterc.json5',
   ],
 
-  dependencyDashboard: {
-    enabled: false,
-  },
-
   timezone: 'UTC',
   prHourlyLimit: 20,
   prConcurrentLimit: 10,
