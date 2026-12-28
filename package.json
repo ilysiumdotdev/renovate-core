@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "renovate": "^44.264.1",
+    "renovate": "^45.0.0",
     "typescript": "^7.0.2"
   }
 }
